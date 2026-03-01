@@ -1,0 +1,241 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  display: grid;
+  grid-template-areas: "aside" "search" "main" "footer";
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+}
+
+.desktop-only {
+  display: none;
+}
+.mobile-only {
+  display: flex;
+  margin-top: 2rem;
+}
+
+aside {
+  grid-area: aside;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #167474;
+  color: white;
+}
+.header {
+  display: flex;
+  align-items: center;
+}
+.header img {
+  width: 3rem;
+  margin-right: 1rem;
+}
+menu {
+  display: none;
+}
+
+.search-container {
+  grid-area: search;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  background: #80c7c9;
+}
+.search-container select {
+  width: 60%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 4px;
+  border: none;
+}
+.search-container label {
+  color: #167474;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.cards {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.desktop-card {
+  display: none;
+}
+.mobile-card {
+  width: 100%;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.mobile-img,
+.desk-img {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.mobile-img img,
+.desk-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+button {
+  background: #167474;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 3rem;
+}
+.pagination a {
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  color: #167474;
+}
+.pagination a.active {
+  background: #167474;
+  color: white;
+}
+
+footer {
+  grid-area: footer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  background: #094848;
+  color: white;
+  gap: 1rem;
+}
+
+@media (min-width: 576px) {
+  body {
+    grid-template-areas:
+      "aside search"
+      "aside main"
+      "footer main";
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+  .desktop-only {
+    display: flex;
+  }
+
+  aside {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 3rem;
+  }
+  .bars {
+    display: none;
+  }
+  menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  main {
+    overflow: hidden;
+    max-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cards {
+    overflow-y: auto;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .mobile-card {
+    display: none;
+  }
+  .desktop-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    padding-bottom: 2rem;
+  }
+
+  .desk-card {
+    width: calc(25% - 1.5rem);
+    min-width: 180px;
+    height: 360px;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+  }
+
+  footer {
+    color: white;
+    border-top: 1px solid #eee;
+    padding: 1rem;
+  }
+
+  footer .pagination a {
+    color: #167474;
+    border-color: #ddd;
+  }
+  footer .footer-info {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    margin-top: 5px;
+  }
+  footer .icons i {
+    color: white;
+    margin: 0 5px;
+  }
+  .footer-text p {
+    text-align: center;
+  }
+}
